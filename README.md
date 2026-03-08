@@ -45,7 +45,7 @@ chmod 400 terra-key-ansible.pem
 ## Ansible Commands
 ### 1. Check Server Connectivity
 ```bash
-ansible junoon_servers -m ping
+ansible devops_servers -m ping
 ```
 ### 2. Execute Commands on Servers
 ```bash
@@ -57,7 +57,7 @@ ansible junoon_servers -a "df -h"  # Check disk space
 Create a playbook **install_nginx.yml**:
 ```yaml
 - name: Install Nginx
-  hosts: junoon_servers
+  hosts: devops_servers
   become: yes
   tasks:
     - name: Update package cache
