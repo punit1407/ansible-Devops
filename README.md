@@ -29,7 +29,7 @@ sudo vim /etc/ansible/hosts
 ```
 Add your servers under a group:
 ```ini
-[junoon_servers]
+[devops_servers]
 server1 ansible_host=IP_ADDRESS ansible_user=ubuntu ansible_ssh_private_key_file=/path/to/private/key
 server2 ansible_host=IP_ADDRESS ansible_user=ubuntu ansible_ssh_private_key_file=/path/to/private/key
 ```
@@ -50,7 +50,7 @@ ansible devops_servers -m ping
 ### 2. Execute Commands on Servers
 ```bash
 ansible server1 -a "free -h"  # Check memory usage
-ansible junoon_servers -a "df -h"  # Check disk space
+ansible devops_servers -a "df -h"  # Check disk space
 ```
 
 ### 3. Install Nginx Using Ansible
@@ -77,7 +77,7 @@ ansible-playbook install_nginx.yml
 Create a playbook **install_docker.yml**:
 ```yaml
 - name: Install Docker
-  hosts: junoon_servers
+  hosts: devops_servers
   become: yes
   tasks:
     - name: Install dependencies
@@ -116,7 +116,7 @@ vim dev  # Development Inventory
 ```
 Example content for `prd`:
 ```ini
-[junoon_servers]
+[devops_servers]
 server1 ansible_host=IP_ADDRESS ansible_user=ubuntu ansible_ssh_private_key_file=/path/to/private/key
 server2 ansible_host=IP_ADDRESS ansible_user=ubuntu ansible_ssh_private_key_file=/path/to/private/key
 ```
